@@ -72,6 +72,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "the real input"]
     fn test_part_one_input() {
         let result = part_one(&advent_of_code::template::read_file("inputs", DAY));
         assert_eq!(result, Some(261880080));
@@ -84,6 +85,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "the real input"]
     fn test_part_two_input() {
         let result = part_two(&advent_of_code::template::read_file("inputs", DAY));
         assert_eq!(result, Some(80366627));
