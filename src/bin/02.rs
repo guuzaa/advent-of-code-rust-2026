@@ -1,10 +1,16 @@
 advent_of_code::solution!(2);
 
-const COLORS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
-
 #[inline]
-fn idx_of(c: char) -> Option<usize> {
-    COLORS.iter().position(|&x| x == c)
+fn idx_of(c: u8) -> Option<usize> {
+    match c {
+        b'r' => Some(0),
+        b'o' => Some(1),
+        b'y' => Some(2),
+        b'g' => Some(3),
+        b'b' => Some(4),
+        b'v' => Some(5),
+        _ => None,
+    }
 }
 
 #[inline]
@@ -15,7 +21,7 @@ fn dist(from: usize, to: usize) -> u64 {
 pub fn part_one(input: &str) -> Option<u64> {
     let mut dis = 0;
     let mut cur = 0;
-    for color in input.trim().chars() {
+    for color in input.trim().bytes() {
         let idx = idx_of(color)?;
         dis += dist(cur, idx);
         cur = idx;
@@ -26,7 +32,7 @@ pub fn part_one(input: &str) -> Option<u64> {
 pub fn part_two(input: &str) -> Option<u64> {
     let mut color_cnt = [0u64; 6];
     let mut n = 0;
-    for color in input.trim().chars() {
+    for color in input.trim().bytes() {
         let idx = idx_of(color)?;
         color_cnt[idx] += 1;
         n += 1;
