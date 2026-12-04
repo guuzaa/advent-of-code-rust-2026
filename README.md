@@ -1,6 +1,6 @@
 <img src="./.assets/christmas_ferris.png" width="164">
 
-# 🎄 Advent of Code {year}
+# 🎄 Advent of Code 2026
 
 Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.rust-lang.org/).
 
@@ -13,9 +13,10 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.
 | :---: | :---: | :---:  |
 | [Day 1](./src/bin/01.rs) | `20.1µs` | `19.1µs` |
 | [Day 2](./src/bin/02.rs) | `1.5µs` | `4.9µs` |
-| [Day 3](./src/bin/03.rs) | `65.0µs` | `33.5ms` |
+| [Day 3](./src/bin/03.rs) | `69.4µs` | `35.1ms` |
+| [Day 4](./src/bin/04.rs) | `66.8µs` | `68.8µs` |
 
-**Total: 33.61ms**
+**Total: 35.35ms**
 <!--- benchmarking table --->
 
 ---
