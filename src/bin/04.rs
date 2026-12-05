@@ -21,13 +21,7 @@ fn reproduce_instructions(barcode: &str) -> u64 {
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
-    Some(
-        input
-            .trim_end()
-            .lines()
-            .map(reproduce_instructions)
-            .sum(),
-    )
+    Some(input.trim_end().lines().map(reproduce_instructions).sum())
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
