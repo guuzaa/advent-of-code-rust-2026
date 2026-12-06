@@ -1,4 +1,4 @@
-advent_of_code::solution!(2);
+advent_of_code::solution!(2026, 2);
 
 #[inline]
 fn idx_of(c: u8) -> Option<usize> {

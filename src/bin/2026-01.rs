@@ -1,4 +1,4 @@
-advent_of_code::solution!(1);
+advent_of_code::solution!(2026, 1);
 
 const MAX_NUM: usize = 1000;
 

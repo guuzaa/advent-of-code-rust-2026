@@ -1,6 +1,8 @@
 /// Wrapper module around the "aoc-cli" command-line.
 use std::{
     fmt::Display,
+    fs, io,
+    path::Path,
     process::{Command, Output, Stdio},
 };
 
@@ -11,6 +13,7 @@ pub enum AocCommandError {
     CommandNotFound,
     CommandNotCallable,
     BadExitStatus(Output),
+    Io(io::Error),
 }
 
 impl Display for AocCommandError {
@@ -21,7 +24,14 @@ impl Display for AocCommandError {
             AocCommandError::BadExitStatus(_) => {
                 write!(f, "aoc-cli exited with a non-zero status.")
             }
+            AocCommandError::Io(e) => write!(f, "failed to create output directory: {e}"),
         }
+    }
+}
+
+impl From<io::Error> for AocCommandError {
+    fn from(e: io::Error) -> Self {
+        AocCommandError::Io(e)
     }
 }
 
@@ -35,6 +45,7 @@ pub fn check() -> Result<(), AocCommandError> {
 
 pub fn read(day: Day) -> Result<Output, AocCommandError> {
     let puzzle_path = get_puzzle_path(day);
+    ensure_parent(&puzzle_path)?;
 
     let args = build_args(
         "read",
@@ -52,6 +63,8 @@ pub fn read(day: Day) -> Result<Output, AocCommandError> {
 pub fn download(day: Day) -> Result<Output, AocCommandError> {
     let input_path = get_input_path(day);
     let puzzle_path = get_puzzle_path(day);
+    ensure_parent(&input_path)?;
+    ensure_parent(&puzzle_path)?;
 
     let args = build_args(
         "download",
@@ -81,27 +94,25 @@ pub fn submit(day: Day, part: u8, result: &str) -> Result<Output, AocCommandErro
 }
 
 fn get_input_path(day: Day) -> String {
-    format!("data/inputs/{day}.txt")
+    format!("data/{}/inputs/{day}.txt", day.year())
 }
 
 fn get_puzzle_path(day: Day) -> String {
-    format!("data/puzzles/{day}.md")
+    format!("data/{}/puzzles/{day}.md", day.year())
 }
 
-fn get_year() -> Option<u16> {
-    match std::env::var("AOC_YEAR") {
-        Ok(x) => x.parse().ok().or(None),
-        Err(_) => None,
+fn ensure_parent(path: &str) -> Result<(), AocCommandError> {
+    if let Some(parent) = Path::new(path).parent() {
+        fs::create_dir_all(parent)?;
     }
+    Ok(())
 }
 
 fn build_args(command: &str, args: &[String], day: Day) -> Vec<String> {
     let mut cmd_args = args.to_vec();
 
-    if let Some(year) = get_year() {
-        cmd_args.push("--year".into());
-        cmd_args.push(year.to_string());
-    }
+    cmd_args.push("--year".into());
+    cmd_args.push(day.year().as_u16().to_string());
 
     cmd_args.append(&mut vec!["--day".into(), day.to_string(), command.into()]);
 

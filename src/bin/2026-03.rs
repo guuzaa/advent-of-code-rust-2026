@@ -1,4 +1,4 @@
-advent_of_code::solution!(3);
+advent_of_code::solution!(2026, 3);
 
 pub fn part_one(input: &str) -> Option<u64> {
     let grid = input
