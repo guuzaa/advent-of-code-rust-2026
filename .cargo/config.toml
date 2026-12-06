@@ -5,6 +5,7 @@ download = "run --quiet --release -- download"
 read = "run --quiet --release -- read"
 
 solve = "run --quiet --release -- solve"
+t = "run --quiet --release -- test"
 all = "run --quiet --release -- all"
 time = "run --quiet --release -- time"
 

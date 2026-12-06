@@ -1,4 +1,4 @@
-use advent_of_code::template::commands::{all, download, read, scaffold, solve, time};
+use advent_of_code::template::commands::{all, download, read, scaffold, solve, test, time};
 use args::{AppArguments, parse};
 
 #[cfg(feature = "today")]
@@ -8,6 +8,7 @@ use std::process;
 
 mod args {
     use advent_of_code::template::{Day, Year};
+    use std::ffi::OsString;
     use std::process;
 
     pub enum AppArguments {
@@ -27,6 +28,11 @@ mod args {
             release: bool,
             dhat: bool,
             submit: Option<u8>,
+        },
+        Test {
+            day: Option<Day>,
+            release: bool,
+            args: Vec<OsString>,
         },
         All {
             year: Year,
@@ -83,6 +89,19 @@ mod args {
                 submit: args.opt_value_from_str("--submit")?,
                 dhat: args.contains("--dhat"),
             },
+            Some("test") => {
+                let release = args.contains("--release");
+                let day = parse_optional_day_arg(&mut args)?;
+                let mut rest = args.finish();
+                if rest.first().is_some_and(|arg| arg.to_str() == Some("--")) {
+                    rest.remove(0);
+                }
+                return Ok(AppArguments::Test {
+                    day,
+                    release,
+                    args: rest,
+                });
+            }
             #[cfg(feature = "today")]
             Some("today") => AppArguments::Today,
             Some(x) => {
@@ -104,7 +123,11 @@ mod args {
     }
 
     fn parse_year(args: &mut pico_args::Arguments) -> Result<Year, Box<dyn std::error::Error>> {
-        match args.opt_value_from_str::<_, u16>("--year")? {
+        resolve_year(args.opt_value_from_str("--year")?)
+    }
+
+    fn resolve_year(year: Option<u16>) -> Result<Year, Box<dyn std::error::Error>> {
+        match year {
             Some(year) => Year::new(year).ok_or_else(|| {
                 format!(
                     "invalid year {year}: the first Advent of Code was in {}",
@@ -123,6 +146,23 @@ mod args {
         let year = parse_year(args)?;
         let day = args.free_from_str::<u8>()?;
         parse_day(year, day)
+    }
+
+    /// Parses an optional day number, resolving the year like [`parse_day_arg`].
+    ///
+    /// A day may be omitted, but `--year` then has nothing to scope to and is rejected.
+    fn parse_optional_day_arg(
+        args: &mut pico_args::Arguments,
+    ) -> Result<Option<Day>, Box<dyn std::error::Error>> {
+        let year = args.opt_value_from_str::<_, u16>("--year")?;
+        let day = args.opt_free_from_str::<u8>()?;
+        match day {
+            Some(day) => Ok(Some(parse_day(resolve_year(year)?, day)?)),
+            None if year.is_some() => {
+                Err("`--year` requires a day number, e.g. `cargo t 05 --year 2015`".into())
+            }
+            None => Ok(None),
+        }
     }
 
     fn parse_day(year: Year, day: u8) -> Result<Day, Box<dyn std::error::Error>> {
@@ -168,6 +208,7 @@ fn main() {
                 dhat,
                 submit,
             } => solve::handle(day, release, dhat, submit),
+            AppArguments::Test { day, release, args } => test::handle(day, release, &args),
             #[cfg(feature = "today")]
             AppArguments::Today => {
                 match Day::today() {

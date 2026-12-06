@@ -170,6 +170,18 @@ cargo test
 
 To run tests for a specific day, append `--bin <year>-<day>`, e.g. `cargo test --bin 2026-01`. You can further scope it down to a specific part, e.g. `cargo test --bin 2026-01 part_one`.
 
+There is also a shorthand that fills in the default year:
+
+```sh
+cargo t 05                 # same as `cargo test --bin 2026-05`
+cargo t 05 part_one        # run a filtered test
+cargo t 05 --year 2015     # test another year
+cargo t 05 --release       # test in release mode
+cargo t                    # same as `cargo test`
+```
+
+The first argument is the day number. To filter across every day, use `cargo test <filter>` instead.
+
 ### ➡️ Read puzzle description
 
 > [!IMPORTANT]
