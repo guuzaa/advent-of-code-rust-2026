@@ -1,6 +1,6 @@
 use itertools::Itertools;
 
-advent_of_code::solution!(4);
+advent_of_code::solution!(2026, 4);
 
 fn reproduce_instructions(barcode: &str) -> u64 {
     let barcode = barcode.as_bytes();

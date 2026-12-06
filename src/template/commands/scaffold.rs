@@ -1,10 +1,11 @@
 use std::{
-    fs::{File, OpenOptions},
+    fs::{self, File, OpenOptions},
     io::Write,
+    path::Path,
     process,
 };
 
-use crate::template::Day;
+use crate::template::{Day, Year};
 
 const MODULE_TEMPLATE: &str =
     include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/template.txt"));
@@ -14,7 +15,19 @@ const LAST_DAY_MODULE_TEMPLATE: &str = include_str!(concat!(
     "/src/template_last_day.txt"
 ));
 
+fn ensure_parent(path: &str) -> Result<(), std::io::Error> {
+    if let Some(parent) = Path::new(path)
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        fs::create_dir_all(parent)?;
+    }
+    Ok(())
+}
+
 fn safe_create_file(path: &str, overwrite: bool) -> Result<File, std::io::Error> {
+    ensure_parent(path)?;
+
     let mut file = OpenOptions::new();
     if overwrite {
         file.create(true);
@@ -25,6 +38,8 @@ fn safe_create_file(path: &str, overwrite: bool) -> Result<File, std::io::Error>
 }
 
 fn create_file(path: &str) -> Result<File, std::io::Error> {
+    ensure_parent(path)?;
+
     OpenOptions::new()
         .write(true)
         .create(true)
@@ -33,9 +48,9 @@ fn create_file(path: &str) -> Result<File, std::io::Error> {
 }
 
 pub fn handle(day: Day, overwrite: bool) {
-    let input_path = format!("data/inputs/{day}.txt");
-    let example_path = format!("data/examples/{day}.txt");
-    let module_path = format!("src/bin/{day}.rs");
+    let input_path = format!("data/{}/inputs/{day}.txt", day.year());
+    let example_path = format!("data/{}/examples/{day}.txt", day.year());
+    let module_path = format!("src/bin/{}.rs", day.slug());
 
     let mut file = match safe_create_file(&module_path, overwrite) {
         Ok(file) => file,
@@ -53,6 +68,7 @@ pub fn handle(day: Day, overwrite: bool) {
 
     match file.write_all(
         template
+            .replace("%YEAR%", &day.year().to_string())
             .replace("%DAY_NUMBER%", &day.as_u8().to_string())
             .as_bytes(),
     ) {
@@ -85,6 +101,12 @@ pub fn handle(day: Day, overwrite: bool) {
         }
     }
 
+    let solve_hint = if Year::from_env() == Some(day.year()) {
+        format!("cargo solve {day}")
+    } else {
+        format!("cargo solve {day} --year {}", day.year())
+    };
+
     println!("---");
-    println!("🎄 Type `cargo solve {day}` to run your solution.");
+    println!("🎄 Type `{solve_hint}` to run your solution.");
 }

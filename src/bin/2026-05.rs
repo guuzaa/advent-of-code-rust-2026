@@ -1,6 +1,6 @@
 use std::collections::{HashSet, VecDeque};
 
-advent_of_code::solution!(5);
+advent_of_code::solution!(2026, 5);
 
 enum Button {
     Append(u64),

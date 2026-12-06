@@ -9,15 +9,19 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.
 <!--- benchmarking table --->
 ## Benchmarks
 
-| Day | Part 1 | Part 2 |
-| :---: | :---: | :---:  |
-| [Day 1](./src/bin/01.rs) | `20.1µs` | `19.1µs` |
-| [Day 2](./src/bin/02.rs) | `1.5µs` | `4.9µs` |
-| [Day 3](./src/bin/03.rs) | `69.4µs` | `35.1ms` |
-| [Day 4](./src/bin/04.rs) | `66.8µs` | `68.8µs` |
-| [Day 5](./src/bin/05.rs) | `5.7µs` | `2.0ms` |
+<details>
+<summary>2026 (Total: 37.25ms)</summary>
 
-**Total: 37.36ms**
+| Day | Part 1 | Part 2 |
+| :---: | :---: | :---: |
+| [Day 1](./src/bin/2026-01.rs) | `16.7µs` | `17.1µs` |
+| [Day 2](./src/bin/2026-02.rs) | `1.1µs` | `4.9µs` |
+| [Day 3](./src/bin/2026-03.rs) | `66.3µs` | `35.0ms` |
+| [Day 4](./src/bin/2026-04.rs) | `66.0µs` | `71.0µs` |
+| [Day 5](./src/bin/2026-05.rs) | `5.8µs` | `2.0ms` |
+
+</details>
+
 <!--- benchmarking table --->
 
 ---
@@ -31,7 +35,7 @@ This template supports all major OS (macOS, Linux, Windows).
 1.  Open [the template repository](https://github.com/fspoettel/advent-of-code-rust) on Github.
 2.  Click [Use this template](https://github.com/fspoettel/advent-of-code-rust/generate) and create your repository.
 3.  Clone your repository to your computer.
-4.  If you are solving a previous year's advent of code, change the `AOC_YEAR` variable in `.cargo/config.toml` to reflect the year you are solving.
+4.  `AOC_YEAR` in `.cargo/config.toml` is the default year used when a command does not pass `--year`. To solve another year, pass `--year <year>`, e.g. `cargo solve 1 --year 2015`.
 
 ### 💻 Setup rust
 
@@ -51,17 +55,20 @@ This template supports all major OS (macOS, Linux, Windows).
 # example: `cargo scaffold 1`
 cargo scaffold <day>
 
+# target a specific year
+cargo scaffold <day> --year <year>
+
 # output:
-# Created module file "src/bin/01.rs"
-# Created empty input file "data/inputs/01.txt"
-# Created empty example file "data/examples/01.txt"
+# Created module file "src/bin/2026-01.rs"
+# Created empty input file "data/2026/inputs/01.txt"
+# Created empty example file "data/2026/examples/01.txt"
 # ---
 # 🎄 Type `cargo solve 01` to run your solution.
 ```
 
-Individual solutions live in the `./src/bin/` directory as separate binaries. _Inputs_ and _examples_ live in the the `./data` directory.
+Individual solutions live in the `./src/bin/` directory as separate `YYYY-DD.rs` binaries. _Inputs_, _examples_ and _puzzles_ live under `./data/<year>/`.
 
-Every [solution](https://github.com/fspoettel/advent-of-code-rust/blob/main/src/template.txt) has _tests_ referencing its _example_ file in `./data/examples`. Use these tests to develop and debug your solutions against the example input. In VS Code, `rust-analyzer` will display buttons for running / debugging these unit tests above the unit test blocks.
+Every [solution](https://github.com/fspoettel/advent-of-code-rust/blob/main/src/template.txt) has _tests_ referencing its _example_ file in `./data/<year>/examples`. Use these tests to develop and debug your solutions against the example input. In VS Code, `rust-analyzer` will display buttons for running / debugging these unit tests above the unit test blocks.
 
 > [!TIP]
 > If a day has multiple example inputs, you can use the `read_file_part()` helper in your tests instead of `read_file()`. If this e.g. applies to day 1, you can create a second example file `01-2.txt` and invoke the helper like `let result = part_two(&advent_of_code::template::read_file_part("examples", DAY, 2));`. This supports an arbitrary number of example files.
@@ -75,26 +82,26 @@ You can automatically download puzzle input and description by either appending 
 
 ```sh
 # example: `cargo download 1`
-cargo download <day>
+cargo download <day> [--year <year>]
 
 # output:
 # [INFO  aoc] 🎄 aoc-cli - Advent of Code command-line tool
-# [INFO  aoc_client] 🎅 Saved puzzle to 'data/puzzles/01.md'
-# [INFO  aoc_client] 🎅 Saved input to 'data/inputs/01.txt'
+# [INFO  aoc_client] 🎅 Saved puzzle to 'data/2026/puzzles/01.md'
+# [INFO  aoc_client] 🎅 Saved input to 'data/2026/inputs/01.txt'
 # ---
-# 🎄 Successfully wrote input to "data/inputs/01.txt".
-# 🎄 Successfully wrote puzzle to "data/puzzles/01.md".
+# 🎄 Successfully wrote input to "data/2026/inputs/01.txt".
+# 🎄 Successfully wrote puzzle to "data/2026/puzzles/01.md".
 ```
 
 ### ➡️ Run solutions for a day
 
 ```sh
 # example: `cargo solve 01`
-cargo solve <day>
+cargo solve <day> [--year <year>]
 
 # output:
 #     Finished dev [unoptimized + debuginfo] target(s) in 0.13s
-#     Running `target/debug/01`
+#     Running `target/debug/2026-01`
 # Part 1: 42 (166.0ns)
 # Part 2: 42 (41.0ns)
 ```
@@ -111,7 +118,7 @@ Append the `--submit <part>` option to the `solve` command to submit your soluti
 ### ➡️ Run all solutions
 
 ```sh
-cargo all
+cargo all [--year <year>]
 
 # output:
 #     Running `target/release/advent_of_code`
@@ -130,7 +137,7 @@ This runs all solutions sequentially and prints output to the command-line. Same
 
 ```sh
 # example: `cargo time 8 --store`
-cargo time <day> [--all] [--store]
+cargo time <day> [--all] [--store] [--year <year>]
 
 # output:
 # Day 08
@@ -149,9 +156,9 @@ The `cargo time` command allows you to benchmark your code and store timings in 
 
 1.  `cargo time` without arguments incrementally benches solutions that do not have been stored in the readme yet and skips the rest.
 2.  `cargo time <day>` benches a single solution.
-3.  `cargo time --all` benches all solutions.
+3.  `cargo time --all` benches all solutions. Both modes only consider the default year unless you pass `--year`.
 
-By default, `cargo time` does not write to the readme. In order to do so, append the `--store` flag: `cargo time --store`.
+By default, `cargo time` does not write to the readme. In order to do so, append the `--store` flag: `cargo time --store`. Stored benchmarks are grouped by year in collapsed `<details>` sections.
 
 > Please note that these are not _scientific_ benchmarks, understand them as a fun approximation. 😉 Timings can vary between invocations, depending on what else your machine is doing.
 
@@ -161,7 +168,19 @@ By default, `cargo time` does not write to the readme. In order to do so, append
 cargo test
 ```
 
-To run tests for a specific day, append `--bin <day>`, e.g. `cargo test --bin 01`. You can further scope it down to a specific part, e.g. `cargo test --bin 01 part_one`.
+To run tests for a specific day, append `--bin <year>-<day>`, e.g. `cargo test --bin 2026-01`. You can further scope it down to a specific part, e.g. `cargo test --bin 2026-01 part_one`.
+
+There is also a shorthand that fills in the default year:
+
+```sh
+cargo t 05                 # same as `cargo test --bin 2026-05`
+cargo t 05 part_one        # run a filtered test
+cargo t 05 --year 2015     # test another year
+cargo t 05 --release       # test in release mode
+cargo t                    # same as `cargo test`
+```
+
+The first argument is the day number. To filter across every day, use `cargo test <filter>` instead.
 
 ### ➡️ Read puzzle description
 
@@ -170,7 +189,7 @@ To run tests for a specific day, append `--bin <day>`, e.g. `cargo test --bin 01
 
 ```sh
 # example: `cargo read 1`
-cargo read <day>
+cargo read <day> [--year <year>]
 
 # output:
 # Loaded session cookie from "/Users/<snip>/.adventofcode.session".
@@ -189,24 +208,24 @@ During december, the `today` shorthand command can be used to:
 - download its input
 - and read the puzzle
 
-in one go.
+in one go. It always uses the year of the current date; pass `--year` to the other commands to solve a different year.
 
 ```sh
 # example: `cargo today` on December 1st
 cargo today
 
 # output:
-# Created module file "src/bin/01.rs"
-# Created empty input file "data/inputs/01.txt"
-# Created empty example file "data/examples/01.txt"
+# Created module file "src/bin/2026-01.rs"
+# Created empty input file "data/2026/inputs/01.txt"
+# Created empty example file "data/2026/examples/01.txt"
 # ---
 # 🎄 Type `cargo solve 01` to run your solution.
 # [INFO  aoc] 🎄 aoc-cli - Advent of Code command-line tool
-# [INFO  aoc_client] 🎅 Saved puzzle to 'data/puzzles/01.md'
-# [INFO  aoc_client] 🎅 Saved input to 'data/inputs/01.txt'
+# [INFO  aoc_client] 🎅 Saved puzzle to 'data/2026/puzzles/01.md'
+# [INFO  aoc_client] 🎅 Saved input to 'data/2026/inputs/01.txt'
 # ---
-# 🎄 Successfully wrote input to "data/inputs/01.txt".
-# 🎄 Successfully wrote puzzle to "data/puzzles/01.md".
+# 🎄 Successfully wrote input to "data/2026/inputs/01.txt".
+# 🎄 Successfully wrote puzzle to "data/2026/puzzles/01.md".
 #
 # Loaded session cookie from "/Users/<snip>/.adventofcode.session".
 # Fetching puzzle for day 1, 2022...
